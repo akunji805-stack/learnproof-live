@@ -1,6 +1,8 @@
 # LearnProof Live — Devpost Submission Copy
 
 > **Tagline:** Don't Just Submit Answers. Prove Your Understanding Live.
+> **Live App:** https://learnproof-live.vercel.app
+> **Source Code:** https://github.com/akunji805-stack/learnproof-live
 
 ## Inspiration & Real-World Problem
 

@@ -4,6 +4,9 @@
 
 Built for **Agora Edtech Sprint (HCM)** covering **EdTech + Communication + DevOps + Web**.
 
+- **Live Demo:** https://learnproof-live.vercel.app
+- **Submission & Pitch Assets:** [Devpost Copy](docs/DEVPOST_SUBMISSION.md) · [Interactive Pitch Deck](docs/PITCH_DECK.html) · [Demo Video Script](docs/DEMO_VIDEO_SCRIPT.md)
+
 ## Why LearnProof Live?
 
 In the era of generative AI, homework submissions and multiple-choice quizzes no longer prove that a student actually understands the material. **LearnProof Live** replaces passive answer checking with a **live 60–90 second AI Oral & Technical Defense** paired with a **real-time Concept Dependency Graph**:
