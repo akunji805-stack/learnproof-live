@@ -5,6 +5,8 @@ import { DefenseSession } from "@/lib/types";
 import {
   Award,
   CheckCircle2,
+  ClipboardCheck,
+  Clock,
   Download,
   FileCode2,
   Mic,
@@ -34,9 +36,11 @@ export function ProofPassport({
     );
   }
 
-  const verificationCode = `LP-${session.id.slice(-6).toUpperCase()}-${
-    session.masteryScore
-  }${session.authenticityScore}`;
+  const officialScore =
+    session.teacherReview?.finalScore ?? session.masteryScore;
+  const officialVerdict =
+    session.teacherReview?.finalVerdict ?? session.verdict;
+  const verificationCode = `LP-${session.id.slice(-6).toUpperCase()}-${officialScore}${session.authenticityScore}`;
 
   const handleExportJson = () => {
     const blob = new Blob([JSON.stringify(session, null, 2)], {
@@ -45,7 +49,9 @@ export function ProofPassport({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${session.studentName.toLowerCase().replace(/\s+/g, "-")}-learnproof.json`;
+    a.download = `${session.studentName
+      .toLowerCase()
+      .replace(/\s+/g, "-")}-learnproof.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -56,29 +62,32 @@ export function ProofPassport({
         <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
           Select Candidate Record
         </h3>
-        {sessions.map((s) => (
-          <button
-            key={s.id}
-            onClick={() => onSelect(s.id)}
-            className={`w-full rounded-xl border p-3 text-left transition ${
-              s.id === session.id
-                ? "border-cyan-500/60 bg-slate-800/80"
-                : "border-slate-800 bg-slate-900/60 hover:border-slate-700"
-            }`}
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-sm font-semibold text-slate-100">
-                {s.studentName}
-              </span>
-              <span className="font-mono text-xs text-cyan-400">
-                {s.masteryScore}%
-              </span>
-            </div>
-            <div className="mt-0.5 text-xs text-slate-400">
-              {s.scenarioTitle}
-            </div>
-          </button>
-        ))}
+        {sessions.map((s) => {
+          const score = s.teacherReview?.finalScore ?? s.masteryScore;
+          return (
+            <button
+              key={s.id}
+              onClick={() => onSelect(s.id)}
+              className={`w-full rounded-xl border p-3 text-left transition ${
+                s.id === session.id
+                  ? "border-cyan-500/60 bg-slate-800/80"
+                  : "border-slate-800 bg-slate-900/60 hover:border-slate-700"
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-semibold text-slate-100">
+                  {s.studentName}
+                </span>
+                <span className="font-mono text-xs text-cyan-400">
+                  {score}% {s.teacherReview ? "✓" : ""}
+                </span>
+              </div>
+              <div className="mt-0.5 text-xs text-slate-400">
+                {s.scenarioTitle}
+              </div>
+            </button>
+          );
+        })}
       </div>
 
       <div className="lg:col-span-8">
@@ -113,11 +122,50 @@ export function ProofPassport({
             </button>
           </div>
 
+          {/* Official Teacher Sign-Off Banner */}
+          {session.teacherReview ? (
+            <div className="mt-4 rounded-2xl border border-emerald-500/30 bg-emerald-950/25 p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-xs font-semibold text-emerald-300">
+                  <ClipboardCheck className="h-4 w-4" />
+                  Official Teacher Judgment Signed Off by{" "}
+                  {session.teacherReview.teacherName}
+                </div>
+                <span className="rounded-full border border-emerald-500/40 bg-emerald-900/40 px-2.5 py-0.5 text-[10px] font-semibold uppercase text-emerald-200">
+                  {session.teacherReview.status}
+                </span>
+              </div>
+              {session.teacherReview.feedbackNote && (
+                <p className="mt-1.5 text-xs text-emerald-100/90">
+                  &ldquo;{session.teacherReview.feedbackNote}&rdquo;
+                </p>
+              )}
+              {session.teacherReview.finalScore !== session.masteryScore && (
+                <p className="mt-1 text-[11px] text-slate-400">
+                  AI Preliminary Score: {session.masteryScore}% → Adjusted by
+                  Teacher to {session.teacherReview.finalScore}%
+                </p>
+              )}
+            </div>
+          ) : (
+            <div className="mt-4 flex items-center gap-2 rounded-2xl border border-amber-500/30 bg-amber-950/20 px-4 py-3 text-xs text-amber-200">
+              <Clock className="h-4 w-4 shrink-0 text-amber-400" />
+              <span>
+                Preliminary AI Evaluation — Pending Official Teacher Judgment in{" "}
+                <strong>Teacher Radar</strong>.
+              </span>
+            </div>
+          )}
+
           <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
-              <div className="text-xs text-slate-400">Oral Mastery Score</div>
+              <div className="text-xs text-slate-400">
+                {session.teacherReview
+                  ? "Official Mastery Score"
+                  : "AI Preliminary Score"}
+              </div>
               <div className="mt-1 text-3xl font-bold text-emerald-400">
-                {session.masteryScore}%
+                {officialScore}%
               </div>
             </div>
             <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
@@ -129,10 +177,10 @@ export function ProofPassport({
               </div>
             </div>
             <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
-              <div className="text-xs text-slate-400">Defense Verdict</div>
+              <div className="text-xs text-slate-400">Official Verdict</div>
               <div className="mt-1 flex items-center gap-1.5 text-base font-bold text-slate-100">
                 <Award className="h-5 w-5 text-amber-400" />
-                {session.verdict}
+                {officialVerdict}
               </div>
             </div>
           </div>

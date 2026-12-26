@@ -67,6 +67,14 @@ const SEED_SESSIONS: DefenseSession[] = [
     remediationPlan: ["Ready for cross-price elasticity & profit margin optimization."],
     aiProviderUsed: "Verified Cohort Baseline",
     completed: true,
+    teacherReview: {
+      status: "approved",
+      teacherName: "Prof. Serena Vo",
+      finalScore: 95,
+      finalVerdict: "Verified Mastery",
+      feedbackNote: "Clear explanation of |PED| < 1 vs > 1 under follow-up questioning. Approved.",
+      reviewedAt: "2026-12-24T09:40:00.000Z",
+    },
   },
   {
     id: "sess-seed-2",

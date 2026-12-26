@@ -86,6 +86,17 @@ export interface ConceptRuntimeState {
   note?: string;
 }
 
+export type TeacherReviewStatus = "pending" | "approved" | "flagged" | "override";
+
+export interface TeacherReview {
+  status: TeacherReviewStatus;
+  teacherName: string;
+  finalScore: number;
+  finalVerdict: SessionVerdict;
+  feedbackNote: string;
+  reviewedAt: string;
+}
+
 export interface DefenseSession {
   id: string;
   studentName: string;
@@ -107,6 +118,7 @@ export interface DefenseSession {
   remediationPlan: string[];
   aiProviderUsed: string;
   completed: boolean;
+  teacherReview?: TeacherReview;
 }
 
 export interface LabEvaluationResult {
