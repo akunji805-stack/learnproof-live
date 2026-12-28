@@ -35,5 +35,6 @@ next-env.d.ts
 
 # local video exports
 *.mp4
+/submission_assets/
 
 .vercel
