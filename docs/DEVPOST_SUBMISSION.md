@@ -2,6 +2,7 @@
 
 > **Tagline:** Don't Just Submit Answers. Prove Your Understanding Live.
 > **Live App:** https://learnproof-live.vercel.app
+> **Demo Video:** https://youtu.be/cKt4dI_PPLA
 > **Source Code:** https://github.com/akunji805-stack/learnproof-live
 
 ## Inspiration & Real-World Problem

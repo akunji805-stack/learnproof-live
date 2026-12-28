@@ -5,6 +5,7 @@
 Built for **Agora Edtech Sprint (HCM)** covering **EdTech + Communication + DevOps + Web**.
 
 - **Live Demo:** https://learnproof-live.vercel.app
+- **Demo Video (YouTube):** https://youtu.be/cKt4dI_PPLA
 - **Submission & Pitch Assets:** [Devpost Copy](docs/DEVPOST_SUBMISSION.md) · [Interactive Pitch Deck](docs/PITCH_DECK.html) · [Demo Video Script](docs/DEMO_VIDEO_SCRIPT.md)
 
 ## Why LearnProof Live?
